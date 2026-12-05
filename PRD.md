@@ -23,7 +23,7 @@ GitHub repository searches for Miranda plus assistant/voice terms surfaced a dir
 | [open-horizon-labs/miranda](https://github.com/open-horizon-labs/miranda) | Exact repository name in adjacent AI tooling; a Telegram bot for Claude orchestration. |
 | [dertder25t/miranda](https://github.com/dertder25t/miranda) | Exact repository name on an AI productivity-browser project that describes an assistant and voice transcription. |
 
-The chosen display name is **M.I.R.A.N.D.A.**; the wake phrase uses the spoken name, “Hey Miranda.” Punctuation visually distinguishes the project but leaves an audible and search-name overlap. The public repository is `Prismaria/M.I.R.A.N.D.A.`; an installable distribution name remains a future decision. The product distinction is a Windows desktop voice workflow with an unobtrusive instrument-like interface and documented in-repo extensibility.
+The chosen display name is **M.I.R.A.N.D.A.**; the wake phrase uses the spoken name, “Hey Miranda.” Punctuation visually distinguishes the project but leaves an audible and search-name overlap. The public repository is `Prismaria/M.I.R.A.N.D.A`; an installable distribution name remains a future decision. The product distinction is a Windows desktop voice workflow with an unobtrusive instrument-like interface and documented in-repo extensibility.
 
 ## 3. Alpha scope and acceptance
 

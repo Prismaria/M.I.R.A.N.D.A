@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Prismaria/M.I.R.A.N.D.A./actions/workflows/ci.yml"><img src="https://github.com/Prismaria/M.I.R.A.N.D.A./actions/workflows/ci.yml/badge.svg?branch=main" alt="Windows build"></a>
+  <a href="https://github.com/Prismaria/M.I.R.A.N.D.A/actions/workflows/ci.yml"><img src="https://github.com/Prismaria/M.I.R.A.N.D.A/actions/workflows/ci.yml/badge.svg?branch=main" alt="Windows build"></a>
   <img src="https://img.shields.io/badge/version-0.18.0%20%7C%20unreleased-87d9d2" alt="Version 0.18.0, unreleased">
   <img src="https://img.shields.io/badge/platform-Windows-354c5b" alt="Windows">
   <img src="https://img.shields.io/badge/status-pre--release%20alpha-c28e58" alt="Pre-release alpha">
