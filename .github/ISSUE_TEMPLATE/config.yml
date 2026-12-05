@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Support and setup notes
-    url: https://github.com/Prismaria/miranda-desktop-assistant/blob/main/SUPPORT.md
+    url: https://github.com/Prismaria/M.I.R.A.N.D.A./blob/main/SUPPORT.md
     about: Read the current support and troubleshooting guidance.
   - name: Report a security vulnerability
-    url: https://github.com/Prismaria/miranda-desktop-assistant/security/advisories/new
+    url: https://github.com/Prismaria/M.I.R.A.N.D.A./security/advisories/new
     about: Do not post exploitable details in a public issue.
