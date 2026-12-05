@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">M.I.R.A.N.D.A. — Modular Intelligent Real-time Assistant for Navigating Diverse Activities</title>
+  <desc id="desc">A dark graphite banner with a precise, luminous optical aperture mark and cool glass refraction.</desc>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#080f14"/>
+      <stop offset=".56" stop-color="#101b22"/>
+      <stop offset="1" stop-color="#09151c"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#071015" stop-opacity=".98"/>
+      <stop offset=".43" stop-color="#071015" stop-opacity=".86"/>
+      <stop offset=".72" stop-color="#071015" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#071015" stop-opacity=".02"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d4fff8" stop-opacity=".13"/>
+      <stop offset=".46" stop-color="#77b9c4" stop-opacity=".025"/>
+      <stop offset="1" stop-color="#89d8e8" stop-opacity=".10"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d8fff7" stop-opacity=".18"/>
+      <stop offset=".5" stop-color="#8be3db" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#a7dfff" stop-opacity=".28"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#70e5df" stop-opacity=".22"/>
+      <stop offset=".55" stop-color="#3a9faf" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#18404e" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".45" fill="#d9ffff" opacity=".14"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#ground)"/>
+  <rect width="1280" height="640" fill="url(#grain)" opacity=".16"/>
+  <ellipse cx="1000" cy="315" rx="355" ry="340" fill="url(#halo)"/>
+
+  <g fill="none" stroke="#a5d9df" stroke-opacity=".075">
+    <path d="M0 522H1280"/>
+    <path d="M0 544H1280"/>
+    <path d="M728 0v640"/>
+    <path d="M758 0v640"/>
+    <path d="M1180 0v640"/>
+  </g>
+
+  <g opacity=".72">
+    <path d="M795 0 1128 0 1280 197 1280 363 1054 218Z" fill="url(#glass)" stroke="#d4fff8" stroke-opacity=".16"/>
+    <path d="M882 0 1026 0 1280 282 1280 395 1150 320Z" fill="#a7e6ed" fill-opacity=".035" stroke="#d6fffa" stroke-opacity=".10"/>
+    <path d="M1065 0H1280V170Z" fill="#ddffff" fill-opacity=".035"/>
+    <path d="M1073 640H1280V475L1195 515Z" fill="url(#glass)" stroke="#d4fff8" stroke-opacity=".10"/>
+  </g>
+  <rect width="1280" height="640" fill="url(#fade)"/>
+
+  <g fill="none" stroke-linecap="round" transform="translate(1000 316)">
+    <circle r="215" stroke="url(#arc)" stroke-width="1.3" stroke-dasharray="114 26 62 38 189 30 57 32" transform="rotate(-23)"/>
+    <circle r="183" stroke="#d0fff7" stroke-opacity=".22" stroke-width=".8" stroke-dasharray="1 10"/>
+    <circle r="151" stroke="url(#arc)" stroke-opacity=".72" stroke-width="1.15" stroke-dasharray="102 24 52 34 133 26 80 28" transform="rotate(17)"/>
+    <circle r="116" stroke="#b7edf0" stroke-opacity=".23" stroke-width=".8" stroke-dasharray="1 8"/>
+    <circle r="74" stroke="#c5fbf3" stroke-opacity=".44" stroke-width=".9" stroke-dasharray="32 16 49 18 37 18 44 15" transform="rotate(-40)"/>
+    <path d="M-255 0H-140L-126-8H-93L-81 0H-28M28 0H81L93-8H126L140 0H255" stroke="url(#arc)" stroke-width="1.5"/>
+    <path d="M0-255v75m0 128v52M-255 0h35m440 0h35" stroke="#c1f8f2" stroke-opacity=".48" stroke-width="1"/>
+    <path d="M-15 0c8-11 22-11 30 0-8 11-22 11-30 0Z" fill="#b8fff2" fill-opacity=".12" stroke="#d9fff7" stroke-opacity=".72" stroke-width="1.2"/>
+    <circle r="3.6" fill="#edfff9" stroke="#c9fff4" stroke-width="1"/>
+    <circle r="10" stroke="#b6fff1" stroke-opacity=".30" stroke-width=".8"/>
+  </g>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <g transform="translate(72 78)" fill="none" stroke="#a5e9e0" stroke-width="1.15">
+      <circle r="13" stroke-dasharray="24 8 12 10" transform="rotate(-25)"/>
+      <path d="M-18 0h7m22 0h7M0-18v6m0 24v6"/>
+      <circle r="2.1" fill="#dffff6" stroke="none"/>
+    </g>
+    <text x="100" y="83" fill="#b8d5d8" font-size="12" font-weight="600" letter-spacing="3.2">PERSONAL DESKTOP ASSISTANT</text>
+
+    <rect x="72" y="128" width="252" height="31" rx="15.5" fill="#b7fff4" fill-opacity=".045" stroke="#baf6ec" stroke-opacity=".26"/>
+    <circle cx="90" cy="143.5" r="3" fill="#a7f4e5"/>
+    <text x="103" y="148" fill="#c4e6e5" font-size="10" font-weight="600" letter-spacing="1.7">0.18.0  ·  UNRELEASED SOURCE</text>
+
+    <text x="68" y="255" fill="#f0f8f8" font-size="72" font-weight="500" letter-spacing="2.5">M.I.R.A.N.D.A.</text>
+    <path d="M74 279H560" stroke="#a7ebe1" stroke-opacity=".5"/>
+    <text x="72" y="322" fill="#c3d4d7" font-size="21" font-weight="400" letter-spacing=".25">Modular Intelligent Real-time Assistant</text>
+    <text x="72" y="352" fill="#c3d4d7" font-size="21" font-weight="400" letter-spacing=".25">for Navigating Diverse Activities</text>
+
+    <text x="72" y="426" fill="#91aaaF" font-size="14" letter-spacing=".45">A quiet voice companion, designed to stay in your flow.</text>
+    <g transform="translate(72 492)" fill="none" stroke="#8bb7bc" stroke-opacity=".52">
+      <path d="M0 0H485"/>
+      <circle cx="492" cy="0" r="2.5" fill="#a6e8df" stroke="none"/>
+    </g>
+    <text x="72" y="524" fill="#94afb3" font-size="10" font-weight="500" letter-spacing="2">WINDOWS  ·  LOCAL VOICE  ·  ELECTRON + PYTHON</text>
+
+    <text x="876" y="573" fill="#b7dadd" fill-opacity=".62" font-size="9" letter-spacing="2.1">READY  /  LISTENING  /  SPEAKING</text>
+  </g>
+</svg>

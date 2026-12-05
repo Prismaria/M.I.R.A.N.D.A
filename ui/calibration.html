@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voice calibration · Miranda</title>
+    <link rel="stylesheet" href="./console.css" />
+    <script defer src="./calibration.js"></script>
+  </head>
+  <body>
+    <main id="calibration-page" class="glass calibration-browser" aria-labelledby="calibration-title">
+      <h1 id="calibration-title">Voice calibration</h1>
+      <p class="note">
+        Quiet samples for comparing speech recognition. Follow each prompt’s delivery.
+      </p>
+      <div class="calibration-toolbar">
+        <nav id="calibration-microphones" class="calibration-actions" aria-label="Microphone tabs"></nav>
+        <button id="calibration-add-mic" type="button" disabled>+ Add mic</button>
+      </div>
+      <div id="calibration-profile" class="calibration-fields" hidden>
+        <div>
+          <label for="calibration-name">Name</label>
+          <input id="calibration-name" placeholder="Use the input’s name" />
+          <button id="calibration-save-name" type="button">Save name</button>
+        </div>
+        <div>
+          <label for="calibration-type">Type</label>
+          <select id="calibration-type"></select>
+          <button id="calibration-remove-mic" type="button">Remove microphone</button>
+        </div>
+      </div>
+      <nav id="calibration-scenarios" aria-label="Recording placements"></nav>
+      <p id="calibration-guidance" class="note"></p>
+      <section id="calibration-wake-section" aria-labelledby="calibration-wake-title" hidden>
+        <h2 id="calibration-wake-title">Wake phrase</h2>
+        <div id="calibration-wake-cards"></div>
+      </section>
+      <div class="calibration-fields">
+        <div>
+          <label for="calibration-device">Input</label>
+          <select id="calibration-device" disabled></select>
+        </div>
+        <div>
+          <label for="calibration-distance">Distance / placement</label>
+          <input id="calibration-distance" placeholder="e.g. 20 cm or boom beside cheek" disabled />
+        </div>
+      </div>
+      <div class="calibration-toolbar">
+        <span id="calibration-progress" class="eyebrow"></span>
+        <div class="calibration-actions">
+          <button id="calibration-enable-mic" type="button" disabled>Allow mic access</button>
+          <button id="calibration-export" type="button" disabled>Export WAVs</button>
+        </div>
+      </div>
+      <p id="calibration-status" class="note" role="status">Connecting to Miranda…</p>
+      <div id="calibration-cards"></div>
+    </main>
+  </body>
+</html>

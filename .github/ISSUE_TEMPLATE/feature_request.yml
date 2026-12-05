@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest a focused improvement or capability.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a personally maintained pre-release project, so proposals may not be taken up.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or trade-offs
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Data and privacy
+      options:
+        - label: I have not included private conversation content, API keys, or recordings.
+          required: true

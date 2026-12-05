@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'"
+    />
+    <title>M.I.R.A.N.D.A.</title>
+    <link rel="stylesheet" href="console.css" />
+    <link rel="stylesheet" href="glass.css" />
+    <script defer src="../dist/app.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="mic" viewBox="0 0 24 24">
+          <rect x="9" y="2" width="6" height="13" rx="3" />
+          <path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8" />
+        </symbol>
+        <symbol id="sliders" viewBox="0 0 24 24">
+          <path d="M3 6h4m5 0h9M3 17h10m5 0h3" />
+          <circle cx="9.5" cy="6" r="2.5" />
+          <circle cx="15.5" cy="17" r="2.5" />
+        </symbol>
+        <symbol id="history" viewBox="0 0 24 24">
+          <path d="M3 11a9 9 0 1 1 1 6M3 5v6h6m3-4v5l3 2" />
+        </symbol>
+        <symbol id="send" viewBox="0 0 24 24">
+          <path d="M4 12h15m-6-6 6 6-6 6" />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path d="m8 5 11 7-11 7z" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </symbol>
+        <symbol id="min" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      </defs>
+    </svg>
+    <header class="titlebar">
+      <div class="identity">
+        <svg viewBox="0 0 32 28" aria-hidden="true">
+          <path d="M2 24 11 5l5 10 5-10 9 19M8 24l4-8m8 0 4 8" /></svg
+        >M.I.R.A.N.D.A.
+      </div>
+      <div class="window-actions">
+        <button
+          id="settings-open"
+          title="Connections and voice"
+          aria-label="Connections and voice"
+        >
+          <svg><use href="#sliders" /></svg>
+        </button>
+        <span class="divider"></span>
+        <button id="minimize" title="Minimize" aria-label="Minimize">
+          <svg><use href="#min" /></svg>
+        </button>
+        <button id="quit" title="Close window" aria-label="Close window">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="instrument glass" aria-label="Voice instrument">
+        <div class="rail">
+          <span><i class="pip"></i> VOICE CONSOLE</span
+          ><button id="connection" title="Open model connection settings">
+            MODEL · CHECKING
+          </button>
+        </div>
+        <div class="stage">
+          <svg id="aperture" viewBox="0 0 520 232" aria-hidden="true">
+            <defs>
+              <linearGradient id="blade" x1="0%" y1="95%" x2="85%" y2="5%">
+                <stop stop-color="#467388" stop-opacity=".03" />
+                <stop offset=".64" stop-color="#a4ebef" stop-opacity=".22" />
+                <stop offset="1" stop-color="#b9f8ff" stop-opacity=".72" />
+              </linearGradient>
+              <radialGradient id="halo">
+                <stop stop-color="#8ee8fb" stop-opacity=".19" />
+                <stop offset="1" stop-color="#76bfdc" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <g transform="translate(260,116)">
+              <circle r="114" fill="url(#halo)" />
+              <g class="guides">
+                <path d="M-230 0h114m233 0h112M0-114v14m0 198v15" />
+                <path d="M-222-4v8m444-8v8" />
+                <circle r="94" stroke-dasharray="1 8" />
+                <circle r="76" stroke-dasharray="82 15 23 27" />
+              </g>
+              <g id="calibration"></g>
+              <g class="blades" id="blades"></g>
+              <g class="track">
+                <circle
+                  r="86"
+                  stroke-dasharray="107 30 38 95"
+                  transform="rotate(-74)"
+                />
+                <path d="M-107 5h29m154-10h32" />
+              </g>
+              <path class="sight" d="M-64 0h43l7-4h24l7 4h42" />
+              <circle class="focus" cx="9" cy="-4" r="3" />
+            </g>
+          </svg>
+        </div>
+        <div class="readout">
+          <span id="phase" class="eyebrow" role="status">STANDBY</span>
+          <h1 id="status">Ready to listen.</h1>
+          <p id="hint">Hold the mic to speak, or type below.</p>
+        </div>
+      </section>
+      <section class="caption glass" aria-label="Current caption">
+        <div class="rail">
+          <span id="caption-label">LIVE CAPTION</span
+          ><span id="turn-count">TURN —</span>
+        </div>
+        <div id="caption-text" tabindex="0">
+          Your conversation will appear here.
+        </div>
+        <div class="caption-actions">
+          <button id="calibration-open" type="button">
+            <svg aria-hidden="true"><use href="#mic" /></svg>Voice calibration
+          </button>
+          <button id="new-session" type="button" title="Clear this chat and start a new session">
+            New session
+          </button>
+          <button id="log-open">
+            <svg><use href="#history" /></svg>Transcript</button
+          ><button id="replay" disabled>
+            <svg><use href="#play" /></svg>Play reply
+          </button>
+        </div>
+      </section>
+      <footer>
+        <div class="controls">
+          <button id="wake-toggle" type="button" aria-pressed="false">
+            Wake: off
+          </button>
+          <button id="talk">
+            <svg><use href="#mic" /></svg>Hold to talk
+          </button>
+          <form id="compose">
+            <input
+              id="draft"
+              aria-label="Message to Miranda"
+              placeholder="Type a message…"
+              autocomplete="off"
+            /><button
+              id="submit"
+              title="Send message"
+              aria-label="Send message"
+            >
+              <svg><use href="#send" /></svg>
+            </button>
+          </form>
+        </div>
+        <div class="footnote">
+          <span id="mic-state">MIC CLOSED</span
+          ><div class="device-picker">
+            <button
+              id="input-device-trigger"
+              class="device-trigger"
+              type="button"
+              aria-label="Microphone input device"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="input-device-menu"
+              title="Select microphone input"
+            >
+              <span id="input-device-label">System default microphone</span>
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path d="m2 4 4 4 4-4" />
+              </svg>
+            </button>
+            <div
+              id="input-device-menu"
+              class="device-menu"
+              role="listbox"
+              aria-label="Microphone input devices"
+              hidden
+            ></div>
+          </div
+          ><span id="voice-stage" role="status"></span
+          ><button id="stop" disabled>Stop <kbd>Esc</kbd></button>
+        </div>
+      </footer>
+    </main>
+    <dialog id="settings">
+      <div class="sheet-head">
+        <span class="eyebrow">CONFIGURATION</span
+        ><button
+          data-dismiss
+          title="Close settings"
+          aria-label="Close settings"
+        >
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <h2>Connections & voice</h2>
+      <fieldset id="glass-options">
+        <legend>GLASS APPEARANCE</legend>
+        <label for="glass-blur">Desktop blur</label>
+        <select id="glass-blur">
+          <option value="acrylic">Acrylic</option>
+          <option value="soft">Soft blur</option>
+          <option value="off">Off</option>
+        </select>
+        <label for="glass-tint">Tint <output id="glass-tint-value">34%</output></label>
+        <input id="glass-tint" type="range" min="0" max="75" value="34" />
+        <label class="check" for="liquid-glass">
+          <input id="liquid-glass" type="checkbox" aria-describedby="liquid-glass-info" />
+          Liquid Glass
+        </label>
+        <small id="liquid-glass-info">Adds a light-reactive glass rim and live refraction to the composer and microphone menu.</small>
+        <label class="check" for="desktop-refraction-toggle">
+          <input id="desktop-refraction-toggle" type="checkbox" autocomplete="off" aria-describedby="desktop-refraction-info desktop-refraction-status" />
+          Live Desktop Refraction
+        </label>
+        <small id="desktop-refraction-info">Bends the display behind Miranda. Works with Desktop blur. Live, local capture; off at launch.</small>
+        <small id="desktop-refraction-status" role="status">Off</small>
+        <small>Glass changes save immediately. Windows controls blur strength; tint adjusts surface opacity.</small>
+      </fieldset>
+      <label for="endpoint">OpenAI-compatible API base URL</label
+      ><input id="endpoint" type="url" spellcheck="false" />
+      <label for="key">API key <small>optional · session only</small></label
+      ><input id="key" type="password" autocomplete="off" />
+      <label for="model">Chat model</label>
+      <div class="field-row">
+        <input
+          id="model"
+          list="models"
+          placeholder="Discover or enter a model ID"
+        /><datalist id="models"></datalist
+        ><button id="discover">Discover</button>
+      </div>
+      <p id="model-info" class="note" role="status">
+        LM Studio → Developer → Start Server.
+      </p>
+      <div class="rule"></div>
+      <label for="voice">Reply voice</label>
+      <div class="field-row">
+        <select id="voice">
+          <optgroup label="Local AI voices">
+            <option value="miranda:auto">Miranda · Kokoro → Chatterbox Nano</option>
+            <option value="kokoro:bf_emma">Emma · British female (Kokoro)</option>
+            <option value="kokoro:af_heart">Heart · American female (Kokoro)</option>
+          </optgroup>
+          <optgroup id="windows-voices" label="Windows voices">
+            <option value="">System default</option>
+          </optgroup></select
+        ><button id="preview">Preview</button>
+      </div>
+      <label class="check"
+        ><input id="auto" type="checkbox" />Speak replies to voice input</label
+      >
+      <label for="recognizer">Speech recognition</label>
+      <select id="recognizer">
+        <option value="whisper">Whisper · local CPU (recommended)</option>
+        <option value="windows">Windows desktop dictation</option>
+      </select>
+      <p class="note" id="recognizer-info" role="status">
+        English Whisper runs on this PC. Run <code>npm.cmd run setup:stt</code>
+        to install the model.
+      </p>
+      <p class="note" id="wake-info" role="status">
+        Wake detection is off by default. Turn it on from the main console to
+        use the experimental, local CPU “Hey Miranda” model. Run
+        <code>npm.cmd run setup:wake</code> and
+        <code>npm.cmd run train:wake</code> to prepare it.
+      </p>
+      <label class="check">
+        <input id="headset-shortcut" type="checkbox" aria-describedby="headset-shortcut-info" />
+        Use headset Play/Pause to talk to Miranda
+      </label>
+      <p class="note" id="headset-shortcut-info" role="status">
+        Press once to start listening and again to send. Takes over Play/Pause while Miranda is running.
+      </p>
+      <label class="check">
+        <input id="nano-gpu" type="checkbox" aria-describedby="nano-gpu-info" />
+        Use GPU for Nano audio (DirectML)
+      </label>
+      <p class="note" id="nano-gpu-info" role="status"></p>
+      <p class="note" id="voice-info" role="status">
+        English dictation uses the Windows default microphone. Speech stays on
+        this PC.
+      </p>
+      <p class="note">
+        Your turns go to the API address above. Use localhost for local
+        reasoning.
+      </p>
+      <button id="save" class="primary">Save settings</button>
+    </dialog>
+    <dialog id="log">
+      <div class="sheet-head">
+        <span class="eyebrow">CURRENT SESSION</span
+        ><button data-dismiss aria-label="Close transcript">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <h2>Transcript</h2>
+      <div id="entries"></div>
+    </dialog>
+  </body>
+</html>
